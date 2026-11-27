@@ -1,0 +1,186 @@
+{
+ "compressionlevel": -1,
+ "height": 12,
+ "infinite": false,
+ "layers": [
+  {
+   "data": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 2, 2, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 0, 0, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 2, 2, 2, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+   2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2,
+   2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+   "height": 12,
+   "id": 1,
+   "name": "walls",
+   "opacity": 1,
+   "type": "tilelayer",
+   "visible": true,
+   "width": 20,
+   "x": 0,
+   "y": 0
+  },
+  {
+   "draworder": "topdown",
+   "id": 2,
+   "name": "objects",
+   "objects": [
+    {
+     "height": 0,
+     "id": 1,
+     "name": "",
+     "point": true,
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 120,
+     "y": 264
+    },
+    {
+     "height": 0,
+     "id": 2,
+     "name": "",
+     "point": true,
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 0,
+     "x": 936,
+     "y": 312
+    },
+    {
+     "height": 0,
+     "id": 3,
+     "name": "",
+     "point": true,
+     "properties": [
+      {
+       "name": "host",
+       "type": "string",
+       "value": "guard"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 792,
+     "y": 120
+    },
+    {
+     "height": 0,
+     "id": 4,
+     "name": "",
+     "point": true,
+     "properties": [
+      {
+       "name": "host",
+       "type": "string",
+       "value": "heavy"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 792,
+     "y": 264
+    },
+    {
+     "height": 0,
+     "id": 5,
+     "name": "",
+     "point": true,
+     "properties": [
+      {
+       "name": "host",
+       "type": "string",
+       "value": "shield"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 552,
+     "y": 312
+    },
+    {
+     "height": 0,
+     "id": 6,
+     "name": "",
+     "point": true,
+     "properties": [
+      {
+       "name": "host",
+       "type": "string",
+       "value": "medic"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 840,
+     "y": 312
+    },
+    {
+     "height": 0,
+     "id": 7,
+     "name": "",
+     "point": true,
+     "properties": [
+      {
+       "name": "host",
+       "type": "string",
+       "value": "heavy"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 456,
+     "y": 456
+    }
+   ],
+   "opacity": 1,
+   "type": "objectgroup",
+   "visible": true,
+   "x": 0,
+   "y": 0
+  }
+ ],
+ "nextlayerid": 3,
+ "nextobjectid": 8,
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "tiledversion": "1.11.2",
+ "tileheight": 48,
+ "tilesets": [
+  {
+   "columns": 2,
+   "firstgid": 1,
+   "image": "tiles.png",
+   "imageheight": 48,
+   "imagewidth": 96,
+   "margin": 0,
+   "name": "tiles",
+   "spacing": 0,
+   "tilecount": 2,
+   "tileheight": 48,
+   "tilewidth": 48
+  }
+ ],
+ "tilewidth": 48,
+ "type": "map",
+ "version": "1.10",
+ "width": 20
+}
