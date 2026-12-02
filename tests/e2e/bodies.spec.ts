@@ -414,3 +414,36 @@ test('дуга щитоносця, вбитого гранатою, зникає
   const seen = await watch;
   expect(seen).toEqual({ drawn: 0, fronts: 0 });
 });
+
+test('щитоносець повертає щит повільно: за 0.5 с не встигає розвернутися до цілі за спиною', async ({ page }) => {
+  await startRoom(page, 'lab-c');
+  await page.evaluate(() => {
+    window.__nosiy!.possess('guard');
+    window.__nosiy!.clearRoom();
+  });
+  const id = (await page.evaluate(() => window.__nosiy!.spawnEnemy('shield', 10, 6)))!;
+  const facing = (s: DebugState): number => {
+    const arc = enemy(s, id)!.arc!;
+    return (arc.start + arc.end) / 2;
+  };
+  const avatarId = (await getState(page)).avatar!.id;
+  // Not to the right: a new body faces right before its first decision.
+  await teleport(page, avatarId, { x: 504, y: 120 });
+  const aimed = await page.waitForFunction((id) => {
+    const s = window.__nosiy!.getState();
+    const e = s.enemies.find((b) => b.id === id);
+    if (!e?.arc || !s.avatar) return null;
+    const want = Math.atan2(s.avatar.y - e.y, s.avatar.x - e.x);
+    const diff = want - (e.arc.start + e.arc.end) / 2;
+    return Math.abs(Math.atan2(Math.sin(diff), Math.cos(diff))) < 0.02 ? s : null;
+  }, id, { polling: 'raf' });
+  const before = (await aimed.jsonValue()) as DebugState;
+  const shield = enemy(before, id)!;
+
+  await teleport(page, avatarId, { x: shield.x + 20, y: 2 * shield.y - before.avatar!.y });
+  await waitGameTime(page, before.time + 500);
+  const after = await getState(page);
+  const turned = Math.abs(Math.atan2(Math.sin(facing(after) - facing(before)), Math.cos(facing(after) - facing(before))));
+  expect(turned).toBeGreaterThan(Math.PI / 8);
+  expect(turned).toBeLessThan(Math.PI / 3);
+});

@@ -26,7 +26,7 @@ export type AttackDef =
 export type AbilityDef =
   | { kind: 'none' }
   | { kind: 'dash'; speedMul: number; duration: number; cooldown: number }
-  | { kind: 'shield'; arcDeg: number }
+  | { kind: 'shield'; arcDeg: number; turnDegPerSec: number }
   | { kind: 'heal'; selfFraction: number; cooldown: number; auraRate: number; auraRadius: number };
 
 export interface HostDef {

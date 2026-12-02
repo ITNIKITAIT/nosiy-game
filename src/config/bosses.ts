@@ -16,7 +16,7 @@ export const CHIEF_ATTACKS: Record<BossPhase, AttackDef> = {
 export const CHIEF_CHARGE = { interval: 4, telegraph: 0.6, duration: 0.4, speedMul: 3.5, damage: 20 };
 
 export const WARDEN = {
-  armourArcDeg: 180, turnDegPerSec: 90, enragedTurnDegPerSec: 120, enragedAt: 0.5,
+  armourArcDeg: 180, turnDegPerSec: 36, enragedTurnDegPerSec: 48, enragedAt: 0.5,
   slamTelegraph: 0.5, slamReach: 10,
 };
 

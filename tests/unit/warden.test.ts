@@ -73,11 +73,11 @@ describe('turnToward', () => {
 });
 
 describe('wardenTurnRate', () => {
-  test('90°/с, а з половини здоров\'я — 120°/с', () => {
-    expect(wardenTurnRate(1)).toBeCloseTo(Math.PI / 2);
-    expect(wardenTurnRate(0.51)).toBeCloseTo(Math.PI / 2);
-    expect(wardenTurnRate(0.5)).toBeCloseTo((2 * Math.PI) / 3);
-    expect(wardenTurnRate(0.1)).toBeCloseTo((2 * Math.PI) / 3);
+  test('36°/с, а з половини здоров\'я — 48°/с', () => {
+    expect(wardenTurnRate(1)).toBeCloseTo(Math.PI / 5);
+    expect(wardenTurnRate(0.51)).toBeCloseTo(Math.PI / 5);
+    expect(wardenTurnRate(0.5)).toBeCloseTo((4 * Math.PI) / 15);
+    expect(wardenTurnRate(0.1)).toBeCloseTo((4 * Math.PI) / 15);
   });
 
   test('числа Бронегвардійця з плану', () => {

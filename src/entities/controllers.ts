@@ -5,6 +5,7 @@ import { decideIntent, IDLE_INTENT } from '../logic/behavior';
 import { chiefPhase, nextChargeState, type ChargeState } from '../logic/boss';
 import { attackDamage } from '../logic/combat';
 import { separation } from '../logic/pathfinding';
+import { turnToward } from '../logic/warden';
 import type { BossPhase, HostDef, Intent, Vec2 } from '../logic/types';
 import { audio } from '../systems/Audio';
 import type { Feel } from '../systems/Feel';
@@ -108,6 +109,8 @@ function idleIntent(): ControlIntent {
 }
 
 export class EnemyController implements Controller {
+  private lastTime: number | null = null;
+
   constructor(
     private readonly getTarget: () => Vec2 | null,
     private readonly nav: Navigation,
@@ -121,7 +124,19 @@ export class EnemyController implements Controller {
     const stunned = body.stunnedAt(time);
     const aimAt = target && { x: target.x, y: target.y };
     const intent: ControlIntent = { ...decideIntent({ pos, def: body.def, stunned }, target), aimAt };
+    // The first active frame has no last time: the shield snaps to the target once.
+    const dt = this.lastTime === null ? Infinity : Math.max(0, time - this.lastTime) / 1000;
+    this.lastTime = time;
     if (target === null || stunned) return intent;
+
+    const { ability } = body.def;
+    if (ability.kind === 'shield' && intent.aim) {
+      const angle = turnToward(
+        Math.atan2(body.facing.y, body.facing.x), Math.atan2(intent.aim.y, intent.aim.x),
+        (ability.turnDegPerSec * Math.PI) / 180, dt,
+      );
+      intent.aim = { x: Math.cos(angle), y: Math.sin(angle) };
+    }
 
     const sees = this.nav.canSee(pos, target);
     const approaching = intent.move.x * (target.x - pos.x) + intent.move.y * (target.y - pos.y) > 0;

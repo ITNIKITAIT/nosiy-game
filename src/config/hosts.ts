@@ -17,7 +17,7 @@ export const HOSTS: Record<HostTypeId, HostDef> = {
     id: 'shield', name: 'Щитоносець', maxHp: 100, speed: 110, radius: 18, color: 0x9b9b9b,
     decayPerSec: 8, boss: false,
     attack: { kind: 'melee', damage: 25, cooldown: 0.8, range: 50 },
-    ability: { kind: 'shield', arcDeg: 120 }, preferredRange: 40,
+    ability: { kind: 'shield', arcDeg: 120, turnDegPerSec: 90 }, preferredRange: 40,
   },
   runner: {
     id: 'runner', name: 'Бігун', maxHp: 40, speed: 220, radius: 14, color: 0xf5a623,

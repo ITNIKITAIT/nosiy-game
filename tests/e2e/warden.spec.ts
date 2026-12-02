@@ -105,8 +105,8 @@ test('повертається повільно: за 0.5 с не встигає
   await waitGameTime(page, 500);
   const after = (await getState(page)).bossFacing!;
   const turned = Math.abs(Math.atan2(Math.sin(after - before), Math.cos(after - before)));
-  expect(turned).toBeGreaterThan(Math.PI / 8);
-  expect(turned).toBeLessThan(Math.PI / 3);
+  expect(turned).toBeGreaterThan(Math.PI / 20);
+  expect(turned).toBeLessThan(Math.PI / 6);
 });
 
 test('удар по землі: спершу кільце-попередження, через 0.5 с удар', async ({ page }) => {
