@@ -115,7 +115,6 @@ function bodyState(body: Body): BodyState {
 }
 
 export function installDebug(game: Phaser.Game): void {
-  if (!import.meta.env.DEV) return;
   window.__nosiy = {
     getState: () => {
       const gameScene = running<GameScene>(game, 'Game');
